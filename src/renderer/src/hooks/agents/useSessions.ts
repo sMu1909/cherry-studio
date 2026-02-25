@@ -23,6 +23,7 @@ export const useSessions = (agentId: string | null) => {
       if (!agentId) return null
       try {
         const result = await client.createSession(agentId, form)
+        console.log('Created session:', result)
         await mutate((prev) => [result, ...(prev ?? [])], { revalidate: false })
         return result
       } catch (error) {

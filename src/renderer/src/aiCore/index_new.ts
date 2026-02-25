@@ -96,6 +96,7 @@ export default class ModernAiProvider {
         : getActualProvider(modelOrProvider)
       // 只保存配置，不预先创建executor
       this.config = providerToAiSdkConfig(this.actualProvider, modelOrProvider)
+      console.log('ModernAiProvider constructor - config:', this.config)
     } else {
       // 传入的是 Provider
       this.actualProvider = adaptProvider({ provider: modelOrProvider })
@@ -136,6 +137,7 @@ export default class ModernAiProvider {
     if (SUPPORTED_IMAGE_ENDPOINT_LIST.includes(this.config.options.endpoint)) {
       providerConfig.isImageGenerationEndpoint = true
     }
+    console.log('ModernAiProvider.completions - actualProvider and providerConfig',this.actualProvider, this.config)
     // 准备特殊配置
     await prepareSpecialProviderConfig(this.actualProvider, this.config)
 
